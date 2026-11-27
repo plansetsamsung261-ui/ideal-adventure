@@ -1,0 +1,30 @@
+name: Build CART3R Pranks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - run: unzip CART3R_Pranks_Minecraft_1.20.1_GitHub_Actions.zip
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.1.1'
+
+      - run: gradle -p CART3R_Pranks_1.20.1 build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CART3R-PRANKS
+          path: CART3R_Pranks_1.20.1/build/libs/*.jar
